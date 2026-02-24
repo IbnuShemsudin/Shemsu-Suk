@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors using OKLCH */
+  --color-primary: oklch(0.62 0.17 256.5); /* Modern Indigo */
+  --color-accent: oklch(0.77 0.15 160.7);  /* Shemsu Emerald */
+  --color-dark: oklch(0.25 0.04 256.5);    /* Slate Black */
+
+  /* Custom Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Container Customization */
+  --container-3xl: 1800px;
+}
+
+/* Base resets or custom layers */
+@layer base {
+  body {
+    @apply bg-white text-dark dark:bg-dark dark:text-white antialiased;
+  }
+}
