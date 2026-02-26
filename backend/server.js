@@ -9,19 +9,25 @@ connectDB();
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
-app.use('/api/products', require('./routes/productRoutes'));
 
-// Routes Placeholder
+// 1. Routes
+app.use('/api/products', require('./routes/productRoutes'));
+app.use('/api/users', require('./routes/userRoutes')); 
+app.use('/api/orders', require('./routes/orderRoutes'));
+app.use('/api/chat', require('./routes/chatRoutes'));
+
+// 2. Health Check
 app.get('/', (req, res) => {
   res.send('Shemsu Neural API is running...');
 });
 
-// Route Imports (We will build these next)
-// app.use('/api/products', require('./routes/productRoutes'));
-// app.use('/api/users', require('./routes/userRoutes'));
+// 3. CUSTOM ERROR MIDDLEWARE (Add this here!)
+app.use((err, req, res, next) => {
+  const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  res.status(statusCode).json({ message: err.message });
+});
 
 const PORT = process.env.PORT || 5000;
 
