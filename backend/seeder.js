@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const colors = require('colors');
 const products = require('./data/products');
-const Product = require('./models/productModel');
+const Product = require('./models/Product');
 const connectDB = require('./config/db');
 
 dotenv.config();

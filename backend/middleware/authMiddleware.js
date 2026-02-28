@@ -20,4 +20,13 @@ const protect = async (req, res, next) => {
   }
 };
 
-module.exports = { protect };
+// --- ADDED ADMIN MIDDLEWARE ---
+const admin = (req, res, next) => {
+  if (req.user && req.user.isAdmin) {
+    next();
+  } else {
+    res.status(401).json({ message: 'Access Denied: Neural Command Clearance Required' });
+  }
+};
+
+module.exports = { protect, admin };

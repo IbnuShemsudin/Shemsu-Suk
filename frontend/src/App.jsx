@@ -9,7 +9,8 @@ import CartDrawer from './components/layout/CartDrawer';
 import Chatbot from './components/ui/Chatbot';
 
 // Auth Wrapper & Pages
-import ProtectedRoute from './components/auth/ProtectedRoute'; // <-- Added
+import ProtectedRoute from './components/auth/ProtectedRoute';
+import AdminRoute from './components/auth/AdminRoute'; // <-- Added
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
@@ -17,7 +18,11 @@ import Login from './pages/Login';
 import Wishlist from './pages/Wishlist';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
-import Checkout from './pages/Checkout'; // <-- Added
+import Checkout from './pages/Checkout';
+
+// Admin Pages
+import AdminDashboard from './pages/AdminDashboard'; // <-- Added
+import CreateProduct from './pages/CreateProduct';   // <-- Added
 
 function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -45,7 +50,7 @@ function App() {
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Protected Routes */}
+            {/* Protected User Routes */}
             <Route 
               path="/profile" 
               element={
@@ -60,6 +65,24 @@ function App() {
                 <ProtectedRoute>
                   <Checkout />
                 </ProtectedRoute>
+              } 
+            />
+
+            {/* --- ADMIN COMMAND ROUTES --- */}
+            <Route 
+              path="/admin/dashboard" 
+              element={
+                <AdminRoute>
+                  <AdminDashboard />
+                </AdminRoute>
+              } 
+            />
+            <Route 
+              path="/admin/product/create" 
+              element={
+                <AdminRoute>
+                  <CreateProduct />
+                </AdminRoute>
               } 
             />
           </Routes>

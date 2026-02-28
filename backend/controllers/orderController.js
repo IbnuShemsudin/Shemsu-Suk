@@ -1,32 +1,52 @@
 const Order = require('../models/orderModel');
+const asyncHandler = require('express-async-handler'); // Recommended for cleaner errors
 
 // @desc    Create new order
 // @route   POST /api/orders
-const addOrderItems = async (req, res) => {
-  const { orderItems, shippingAddress, paymentMethod, totalPrice } = req.body;
+// @access  Private
+const addOrderItems = asyncHandler(async (req, res) => {
+  const {
+    orderItems,
+    shippingAddress,
+    paymentMethod,
+    itemsPrice,
+    taxPrice,
+    shippingPrice,
+    totalPrice,
+  } = req.body;
 
-  if (orderItems && orderItems.length === 0) {
-    res.status(400).json({ message: 'No order items' });
-    return;
-  } else {
-    const order = new Order({
-      orderItems,
-      user: req.user._id, // Set by our protect middleware
-      shippingAddress,
-      paymentMethod,
-      totalPrice,
-    });
-
-    const createdOrder = await order.save();
-    res.status(201).json(createdOrder);
+  if (!orderItems || orderItems.length === 0) {
+    res.status(400);
+    throw new Error('Neural payload empty: No order items found.');
   }
-};
 
-// @desc    Get logged in user orders
-// @route   GET /api/orders/myorders
-const getMyOrders = async (req, res) => {
-  const orders = await Order.find({ user: req.user._id });
-  res.json(orders);
-};
+  // Final check: Is Order actually a function/constructor?
+  if (typeof Order !== 'function') {
+    console.error("DEBUG: Order model loaded as:", typeof Order, Order);
+    res.status(500);
+    throw new Error('Server configuration error: Order model is not a constructor.');
+  }
 
-module.exports = { addOrderItems, getMyOrders };
+  const order = new Order({
+    orderItems: orderItems.map((x) => ({
+      ...x,
+      product: x.product || x._id, // Support both mappings just in case
+      _id: undefined, 
+    })),
+    user: req.user._id,
+    shippingAddress,
+    paymentMethod,
+    itemsPrice,
+    shippingPrice,
+    taxPrice,
+    totalPrice,
+  });
+
+  const createdOrder = await order.save();
+  
+  // Note: If you want to trigger Telebirr here, 
+  // you would call the Chapa API before sending the response.
+  res.status(201).json(createdOrder);
+});
+
+module.exports = { addOrderItems };
