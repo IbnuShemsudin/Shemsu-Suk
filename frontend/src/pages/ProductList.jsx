@@ -20,16 +20,17 @@ const ProductList = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const fetchProducts = async () => {
-    try {
-      const res = await fetch('http://localhost:5000/api/products');
-      const data = await res.json();
-      setProducts(data);
-    } catch (err) {
-      console.error("Data Acquisition Error:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    // Changed localhost to 127.0.0.1
+    const res = await fetch('http://127.0.0.1:5000/api/products'); 
+    const data = await res.json();
+    setProducts(data);
+  } catch (err) {
+    console.error("Data Acquisition Error:", err);
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchProducts();
@@ -108,7 +109,15 @@ const ProductList = () => {
                   >
                     <td className="p-6">
                       <div className="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-100 dark:border-gray-700">
-                        <img src={product.image} alt="" className="w-full h-full object-cover" />
+                           <img
+                              src={
+                                product.image?.startsWith('http')
+                                  ? product.image
+                                  : `http://localhost:5000${product.image}`
+                              }
+                              alt={product.name}
+                              className="w-full h-full object-cover"
+                            />
                       </div>
                     </td>
                     <td className="p-6">

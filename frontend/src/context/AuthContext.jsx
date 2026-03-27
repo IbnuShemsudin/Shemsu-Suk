@@ -4,11 +4,14 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [userInfo, setUserInfo] = useState(null);
+  const [loading, setLoading] = useState(true); // 1. Added loading state
 
   useEffect(() => {
-    // Check if user data exists in local storage on load
     const savedUser = localStorage.getItem('shemsu_user');
-    if (savedUser) setUserInfo(JSON.parse(savedUser));
+    if (savedUser) {
+      setUserInfo(JSON.parse(savedUser));
+    }
+    setLoading(false); // 2. Mark checking as complete
   }, []);
 
   const login = (data) => {
@@ -22,7 +25,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ userInfo, login, logout }}>
+    // 3. Pass loading through the provider
+    <AuthContext.Provider value={{ userInfo, login, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

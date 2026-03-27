@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import { useAuth } from './context/AuthContext'; // 1. Added useAuth import
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
@@ -10,7 +11,7 @@ import Chatbot from './components/ui/Chatbot';
 
 // Auth Wrapper & Pages
 import ProtectedRoute from './components/auth/ProtectedRoute';
-import AdminRoute from './components/auth/AdminRoute'; // <-- Added
+import AdminRoute from './components/auth/AdminRoute'; 
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
@@ -21,17 +22,22 @@ import Profile from './pages/Profile';
 import Checkout from './pages/Checkout';
 
 // Admin Pages
-import AdminDashboard from './pages/AdminDashboard'; // <-- Added
-import CreateProduct from './pages/CreateProduct';   // <-- Added
+import AdminDashboard from './pages/AdminDashboard'; 
+import CreateProduct from './pages/CreateProduct';   
 
 function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const location = useLocation();
+  const { loading } = useAuth(); // 2. Destructure loading state
 
   // Scroll to top on every route change
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // 3. GLOBAL GUARD: If the app is checking localStorage, 
+  // we return null to prevent route conflicts and "shaking."
+  if (loading) return null;
 
   return (
     <div className="flex flex-col min-h-screen selection:bg-primary selection:text-white bg-white dark:bg-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">

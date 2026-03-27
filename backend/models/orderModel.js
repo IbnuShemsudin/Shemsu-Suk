@@ -1,34 +1,36 @@
-const placeOrderHandler = async (e) => {
-  e.preventDefault();
-  // ... (validation and loading state)
+const mongoose = require('mongoose');
 
-  try {
-    const response = await fetch('http://localhost:5000/api/orders', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${userInfo.token}`,
+// 1. Define the Schema
+const orderSchema = mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
+    orderItems: [
+      {
+        name: { type: String, required: true },
+        qty: { type: Number, required: true },
+        image: { type: String, required: true },
+        price: { type: Number, required: true },
+        product: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Product' },
       },
-      body: JSON.stringify({
-        // THIS MAP IS THE FIX:
-        orderItems: cartItems.map((item) => ({
-          name: item.name,
-          qty: item.qty,
-          image: item.image,
-          price: item.price,
-          product: item._id, // Assign the MongoDB ID to the 'product' field
-        })),
-        shippingAddress: address,
-        paymentMethod: 'Telebirr', 
-        totalPrice: totalPrice,
-      }),
-    });
+    ],
+    shippingAddress: {
+      address: { type: String, required: true },
+      city: { type: String, required: true },
+      postalCode: { type: String, required: true },
+      country: { type: String, required: true },
+    },
+    paymentMethod: { type: String, required: true },
+    totalPrice: { type: Number, required: true, default: 0.0 },
+    isPaid: { type: Boolean, required: true, default: false },
+    paidAt: { type: Date },
+    isDelivered: { type: Boolean, required: true, default: false },
+    deliveredAt: { type: Date },
+  },
+  { timestamps: true }
+);
 
-    const data = await response.json();
-    // ... (handle response)
-  } catch (err) {
-    setError("Connection failed. Neural sync interrupted.");
-  } finally {
-    setLoading(false);
-  }
-};
+// 2. Define the 'Order' variable (This is what was missing/misplaced)
+const Order = mongoose.models.Order || mongoose.model('Order', orderSchema);
+
+// 3. NOW export it at the VERY BOTTOM
+module.exports = Order;

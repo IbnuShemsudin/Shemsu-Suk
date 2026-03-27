@@ -1,18 +1,22 @@
 const express = require('express');
 const router = express.Router();
-const { 
-  authUser, 
-  registerUser, 
-  getUserProfile, 
-  updateUserProfile 
+
+const {
+  authUser,
+  registerUser,
+  getUserProfile,
+  updateUserProfile
 } = require('../controllers/userController');
+
 const { protect } = require('../middleware/authMiddleware');
 
-// Public routes
+// Register
 router.post('/', registerUser);
+
+// Login
 router.post('/login', authUser);
 
-// Protected routes (require token)
+// Profile
 router.route('/profile')
   .get(protect, getUserProfile)
   .put(protect, updateUserProfile);
