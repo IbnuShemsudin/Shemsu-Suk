@@ -20,6 +20,8 @@ import Wishlist from './pages/Wishlist';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 import Checkout from './pages/Checkout';
+import TelebirrPayment from './pages/TelebirrPayment';
+import AdminOrders from './pages/AdminOrders';
 
 // Admin Pages
 import AdminDashboard from './pages/AdminDashboard'; 
@@ -55,6 +57,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/telebirr/:id" element={<TelebirrPayment />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
 
             {/* Protected User Routes */}
             <Route 

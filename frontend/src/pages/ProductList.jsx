@@ -39,7 +39,7 @@ const ProductList = () => {
   const deleteHandler = async (id) => {
     if (window.confirm('Terminate this product asset from the database?')) {
       try {
-        const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+        const res = await fetch(`http://127.0.0.1:5000/api/products/${id}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${userInfo.token}` }
         });

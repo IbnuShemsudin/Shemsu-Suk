@@ -32,14 +32,16 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 5. Routes
+// 5. Routes (MOUNTED BEFORE 404 HANDLER)
 const productRoutes = require('./routes/productRoutes');
 const userRoutes = require('./routes/userRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 app.use('/api/products', productRoutes);
+app.use('/api/payment', paymentRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/chat', chatRoutes);
@@ -51,7 +53,6 @@ const uploadDir = path.join(__dirnamePath, 'uploads');
 if (!fs.existsSync(uploadDir)){
     fs.mkdirSync(uploadDir, { recursive: true });
 }
-// ✅ FIX: Ensure the static middleware points to the root uploads folder
 app.use('/uploads', express.static(uploadDir));
 
 // 7. Health Check
@@ -59,11 +60,10 @@ app.get('/', (req, res) => {
     res.send('Shemsu Neural API is running...');
 });
 
-// 8. Error & 404 Handlers
+// 8. Error & 404 Handlers (CRITICAL: MUST BE LAST)
 app.use((req, res, next) => {
     if (req.originalUrl.startsWith('/api')) {
         console.log(`❌ 404: Route ${req.method} ${req.originalUrl} not found`.red);
-        // ✅ FIX: Return JSON so frontend doesn't crash on 404
         return res.status(404).json({ message: `Neural Route ${req.originalUrl} not found` });
     }
     next();
